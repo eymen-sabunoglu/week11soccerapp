@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 public class Repository<T extends SoccerEntity> {
     private final List<T> items = new ArrayList<>();
@@ -33,14 +34,9 @@ public class Repository<T extends SoccerEntity> {
         if (predicate == null) {
             throw new IllegalArgumentException("Predicate cannot be null.");
         }
-
-        List<T> filtered = new ArrayList<>();
-        for (T item : items) {
-            if (predicate.test(item)) {
-                filtered.add(item);
-            }
-        }
-        return filtered;
+        return items.stream()
+                    .filter(predicate)
+                    .collect(Collectors.toList());
     }
 
     public List<T> sorted(Comparator<T> comparator) {
